@@ -38,5 +38,8 @@ export async function getGiftingInterfaces(): Promise<APIGift[]> {
   );
   const respBody = await resp.json();
 
-  return (respBody as APIGift[]).filter((gift) => Boolean(gift.wrappingImg));
+  // The table returns numeric ids; positions and element ids expect strings.
+  return (respBody as APIGift[])
+    .filter((gift) => Boolean(gift.wrappingImg))
+    .map((gift) => ({ ...gift, id: String(gift.id) }));
 }
