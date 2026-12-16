@@ -34,7 +34,7 @@ function App() {
   }, [gifts]);
 
   return (
-    <PlayProvider initOptions={{ host: "api.playhtml.fun" }}>
+    <PlayProvider initOptions={{ cursors: { enabled: true } }}>
       <AnimatePresence mode="wait">
         {isLoading ? (
           <LoadingScreen key="loading" text="Loading gifts..." />
